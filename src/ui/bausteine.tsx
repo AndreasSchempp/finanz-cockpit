@@ -36,7 +36,7 @@ export function Linien({ x, serien, titel, format, marken = [], hoehe = 220, tab
   const u = Math.floor(pos / st) * st, o = Math.max(u + st, Math.ceil(roh1 / st) * st), L = 54, R = 10, O = marken.length ? 22 : 10, U = 24, w = b - L - R, h = hoehe - O - U;
   const X = (k: number) => L + k / (x.length - 1) * w, Y = (v: number) => O + (1 - (v - u) / (o - u)) * h;
   const striche: number[] = []; for (let v = u; v <= o + st / 1e3; v += st) striche.push(v);
-  const n = Math.max(1, Math.min(x.length - 1, 6, Math.floor(w / (Math.max(...x.map(t => t.length)) * 7 + 18)))), xt = [...new Set(Array.from({ length: n + 1 }, (_, k) => Math.round(k / n * (x.length - 1))))];
+  const n = Math.max(1, Math.min(x.length - 1, 6, Math.floor(w / (Math.max(...x.map(t => t.length)) * 10.5 + 12)))), xt = [...new Set(Array.from({ length: n + 1 }, (_, k) => Math.round(k / n * (x.length - 1))))];
   const zeig = (cx: number) => { const r = box.current!.getBoundingClientRect(); si(Math.max(0, Math.min(x.length - 1, Math.round((cx - r.left - L) / w * (x.length - 1))))); };
   return <div>
     {serien.length > 1 && <div className="legende">{serien.map(s => <span key={s.name}><svg width="20" height="10" aria-hidden="true"><path d="M1 5H19" stroke={s.farbe} strokeWidth="2.5" strokeDasharray={s.gestrichelt ? '5 3' : undefined} /></svg> {s.name}</span>)}</div>}
